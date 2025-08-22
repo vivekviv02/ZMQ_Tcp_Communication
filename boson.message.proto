@@ -1,0 +1,89 @@
+syntax = "proto3";
+
+message GetHalApiVersion {
+}
+
+message GetHalApiVersionResponse {
+    int32 version = 1;
+}
+
+message GetRfData {
+}
+
+message GetRfDataResponse {
+    int32 rf_value = 1;
+}
+
+message GetAttenuationData {
+}
+
+message GetAttenuationDataResponse {
+    int32 attenuation = 1;
+}
+
+message GetAdminState {
+}
+
+message GetAdminStateResponse {
+    int32 state = 1;
+}
+
+message SetHalApiVersion {
+    int32 version = 1;
+}
+
+message SetHalApiVersionResponse {
+    int32 status = 1; // e.g., 0=success, -1=failure
+}
+
+message SetRfData {
+    int32 rf_value = 1;
+}
+
+message SetRfDataResponse {
+    int32 status = 1;
+}
+
+message SetAttenuationData {
+    int32 attenuation = 1;
+}
+
+message SetAttenuationDataResponse {
+    int32 status = 1;
+}
+
+message SetAdminState {
+    int32 state = 1;
+}
+
+message SetAdminStateResponse {
+    int32 status = 1;
+}
+
+message Get_Set{
+    oneof request_or_response{
+        GetHalApiVersion get_hal_api_version = 10;
+        GetHalApiVersionResponse get_hal_api_version_response = 11;
+
+        GetRfData get_rf_data = 20;
+        GetRfDataResponse get_rf_data_response = 21;
+
+        GetAttenuationData get_attenutation_data = 30;
+        GetAttenuationDataResponse get_attenuation_data_response = 31;
+
+        GetAdminState get_admin_state_data = 40;
+        GetAdminStateResponse get_admin_state_data_response = 41;
+
+        SetHalApiVersion set_hal_api_version = 50;
+        SetHalApiVersionResponse set_hal_api_version_response = 51;
+        
+        SetRfData set_rf_data = 60;
+        SetRfDataResponse set_rf_data_response = 61;
+
+        SetAttenuationData set_attenutation_data = 70;
+        SetAttenuationDataResponse set_attenutation_data_response = 71;
+        
+        SetAdminState set_admin_state_data = 80;
+        SetAdminStateResponse set_admin_state_data_response = 81;
+    }
+}
