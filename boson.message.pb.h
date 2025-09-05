@@ -119,9 +119,10 @@ PROTOBUF_NAMESPACE_CLOSE
 // ===================================================================
 
 class GetHalApiVersion final :
-    public ::PROTOBUF_NAMESPACE_ID::internal::ZeroFieldsBase /* @@protoc_insertion_point(class_definition:GetHalApiVersion) */ {
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:GetHalApiVersion) */ {
  public:
   inline GetHalApiVersion() : GetHalApiVersion(nullptr) {}
+  ~GetHalApiVersion() override;
   explicit PROTOBUF_CONSTEXPR GetHalApiVersion(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
 
   GetHalApiVersion(const GetHalApiVersion& from);
@@ -194,15 +195,29 @@ class GetHalApiVersion final :
   GetHalApiVersion* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
     return CreateMaybeMessage<GetHalApiVersion>(arena);
   }
-  using ::PROTOBUF_NAMESPACE_ID::internal::ZeroFieldsBase::CopyFrom;
-  inline void CopyFrom(const GetHalApiVersion& from) {
-    ::PROTOBUF_NAMESPACE_ID::internal::ZeroFieldsBase::CopyImpl(*this, from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const GetHalApiVersion& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const GetHalApiVersion& from) {
+    GetHalApiVersion::MergeImpl(*this, from);
   }
-  using ::PROTOBUF_NAMESPACE_ID::internal::ZeroFieldsBase::MergeFrom;
-  void MergeFrom(const GetHalApiVersion& from) {
-    ::PROTOBUF_NAMESPACE_ID::internal::ZeroFieldsBase::MergeImpl(*this, from);
-  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
   public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(GetHalApiVersion* other);
 
   private:
   friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
@@ -223,6 +238,18 @@ class GetHalApiVersion final :
 
   // accessors -------------------------------------------------------
 
+  enum : int {
+    kVersionFieldNumber = 1,
+  };
+  // int32 version = 1;
+  void clear_version();
+  int32_t version() const;
+  void set_version(int32_t value);
+  private:
+  int32_t _internal_version() const;
+  void _internal_set_version(int32_t value);
+  public:
+
   // @@protoc_insertion_point(class_scope:GetHalApiVersion)
  private:
   class _Internal;
@@ -231,7 +258,10 @@ class GetHalApiVersion final :
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
   struct Impl_ {
+    int32_t version_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   };
+  union { Impl_ _impl_; };
   friend struct ::TableStruct_boson_2emessage_2eproto;
 };
 // -------------------------------------------------------------------
@@ -385,9 +415,10 @@ class GetHalApiVersionResponse final :
 // -------------------------------------------------------------------
 
 class GetRfData final :
-    public ::PROTOBUF_NAMESPACE_ID::internal::ZeroFieldsBase /* @@protoc_insertion_point(class_definition:GetRfData) */ {
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:GetRfData) */ {
  public:
   inline GetRfData() : GetRfData(nullptr) {}
+  ~GetRfData() override;
   explicit PROTOBUF_CONSTEXPR GetRfData(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
 
   GetRfData(const GetRfData& from);
@@ -460,15 +491,29 @@ class GetRfData final :
   GetRfData* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
     return CreateMaybeMessage<GetRfData>(arena);
   }
-  using ::PROTOBUF_NAMESPACE_ID::internal::ZeroFieldsBase::CopyFrom;
-  inline void CopyFrom(const GetRfData& from) {
-    ::PROTOBUF_NAMESPACE_ID::internal::ZeroFieldsBase::CopyImpl(*this, from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const GetRfData& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const GetRfData& from) {
+    GetRfData::MergeImpl(*this, from);
   }
-  using ::PROTOBUF_NAMESPACE_ID::internal::ZeroFieldsBase::MergeFrom;
-  void MergeFrom(const GetRfData& from) {
-    ::PROTOBUF_NAMESPACE_ID::internal::ZeroFieldsBase::MergeImpl(*this, from);
-  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
   public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(GetRfData* other);
 
   private:
   friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
@@ -489,6 +534,18 @@ class GetRfData final :
 
   // accessors -------------------------------------------------------
 
+  enum : int {
+    kVersionFieldNumber = 1,
+  };
+  // int32 version = 1;
+  void clear_version();
+  int32_t version() const;
+  void set_version(int32_t value);
+  private:
+  int32_t _internal_version() const;
+  void _internal_set_version(int32_t value);
+  public:
+
   // @@protoc_insertion_point(class_scope:GetRfData)
  private:
   class _Internal;
@@ -497,7 +554,10 @@ class GetRfData final :
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
   struct Impl_ {
+    int32_t version_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   };
+  union { Impl_ _impl_; };
   friend struct ::TableStruct_boson_2emessage_2eproto;
 };
 // -------------------------------------------------------------------
@@ -2879,6 +2939,26 @@ class Get_Set final :
 #endif  // __GNUC__
 // GetHalApiVersion
 
+// int32 version = 1;
+inline void GetHalApiVersion::clear_version() {
+  _impl_.version_ = 0;
+}
+inline int32_t GetHalApiVersion::_internal_version() const {
+  return _impl_.version_;
+}
+inline int32_t GetHalApiVersion::version() const {
+  // @@protoc_insertion_point(field_get:GetHalApiVersion.version)
+  return _internal_version();
+}
+inline void GetHalApiVersion::_internal_set_version(int32_t value) {
+  
+  _impl_.version_ = value;
+}
+inline void GetHalApiVersion::set_version(int32_t value) {
+  _internal_set_version(value);
+  // @@protoc_insertion_point(field_set:GetHalApiVersion.version)
+}
+
 // -------------------------------------------------------------------
 
 // GetHalApiVersionResponse
@@ -2906,6 +2986,26 @@ inline void GetHalApiVersionResponse::set_version(int32_t value) {
 // -------------------------------------------------------------------
 
 // GetRfData
+
+// int32 version = 1;
+inline void GetRfData::clear_version() {
+  _impl_.version_ = 0;
+}
+inline int32_t GetRfData::_internal_version() const {
+  return _impl_.version_;
+}
+inline int32_t GetRfData::version() const {
+  // @@protoc_insertion_point(field_get:GetRfData.version)
+  return _internal_version();
+}
+inline void GetRfData::_internal_set_version(int32_t value) {
+  
+  _impl_.version_ = value;
+}
+inline void GetRfData::set_version(int32_t value) {
+  _internal_set_version(value);
+  // @@protoc_insertion_point(field_set:GetRfData.version)
+}
 
 // -------------------------------------------------------------------
 

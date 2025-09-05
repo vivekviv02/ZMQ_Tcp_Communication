@@ -1,6 +1,7 @@
 syntax = "proto3";
 
 message GetHalApiVersion {
+    int32 version = 1;
 }
 
 message GetHalApiVersionResponse {
@@ -8,6 +9,7 @@ message GetHalApiVersionResponse {
 }
 
 message GetRfData {
+    int32 version = 1;
 }
 
 message GetRfDataResponse {

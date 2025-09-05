@@ -25,42 +25,66 @@ condition_variable cv;
 // ------------------- Handle Thread -------------------
 void handleMsg(zmq::socket_t &socket) {
     while (true) {
+        std::vector<zmq::message_t> frames;
+
+        // Receive all parts of the message
+        while (true) {
+            zmq::message_t part;
+            if (!socket.recv(part, zmq::recv_flags::none))
+                break;
+
+            bool more = part.more();
+            frames.push_back(std::move(part));
+            if (!more) break;
+        }
+
+        if (frames.empty()) continue;
+
+        cout << "[DEBUG] Received " << frames.size() << " frame(s)" << endl;
+
         zmq::message_t identity;
-        zmq::message_t delimiter;
-        zmq::message_t request;
+        zmq::message_t payload;
 
-        // Receive ROUTER message parts
-        if (!socket.recv(identity, zmq::recv_flags::none)) continue;
-        if (!socket.recv(delimiter, zmq::recv_flags::none)) continue;
-        if (!socket.recv(request, zmq::recv_flags::none)) continue;
+        if (frames.size() == 2) {
+            // DEALER → ROUTER (identity + payload)
+            identity = std::move(frames[0]);
+            payload  = std::move(frames[1]);
+        } 
+        else if (frames.size() == 3) {
+            // REQ → ROUTER (identity + delimiter + payload)
+            identity = std::move(frames[0]);
+            payload  = std::move(frames[2]); 
+        } 
+        else {
+            cerr << "[WARN] Unexpected frame count: " << frames.size() << endl;
+            continue;
+        }
 
+        // Debug print payload
+        std::string data(static_cast<char*>(payload.data()), payload.size());
+        cout << "[DEBUG] Payload size: " << payload.size() << endl;
+        cout << "[DEBUG] Payload hex: ";
+        for (unsigned char c : data) printf("%02X ", c);
+        cout << endl;
+
+        // Parse protobuf
         Get_Set msg;
-        if (!msg.ParseFromArray(request.data(), request.size())) {
+        if (!msg.ParseFromArray(payload.data(), payload.size())) {
             cerr << "[ERROR] Failed to parse incoming message" << endl;
             continue;
         }
 
-        // Debugging aid
-        cout << "[DEBUG] Received request, DebugString:\n" 
-             << msg.DebugString() << endl;
+        cout << "[INFO] Parsed request:\n" << msg.DebugString() << endl;
 
-        // Decide GET or SET
+        // Determine message type
         string type;
-        if (msg.has_get_hal_api_version() || 
-            msg.has_get_rf_data() || 
-            msg.has_get_attenutation_data() || 
-            msg.has_get_admin_state_data()) 
-        {
+        if (msg.has_get_hal_api_version() || msg.has_get_rf_data() ||
+            msg.has_get_attenutation_data() || msg.has_get_admin_state_data()) {
             type = "Get";
-        } 
-        else if (msg.has_set_hal_api_version() || 
-                 msg.has_set_rf_data() || 
-                 msg.has_set_attenutation_data() || 
-                 msg.has_set_admin_state_data()) 
-        {
+        } else if (msg.has_set_hal_api_version() || msg.has_set_rf_data() ||
+                   msg.has_set_attenutation_data() || msg.has_set_admin_state_data()) {
             type = "Set";
-        } 
-        else {
+        } else {
             cerr << "[WARN] Unknown message type received!" << endl;
             continue;
         }

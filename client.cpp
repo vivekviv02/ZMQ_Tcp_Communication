@@ -18,8 +18,8 @@ void consoleListen() {
         {"GetHalApiVersion", [](Get_Set &msg, const string &) {
             msg.mutable_get_hal_api_version();  // no fields to set
         }},
-        {"GetRfData", [](Get_Set &msg, const string &) {
-            msg.mutable_get_rf_data();          // no args needed
+        {"GetRfData", [](Get_Set &msg, const string &arg) {
+            msg.mutable_get_rf_data()->set_version(std::stoi(arg));
         }},
         {"GetAttenuationData", [](Get_Set &msg, const string &) {
             msg.mutable_get_attenutation_data();
@@ -70,12 +70,6 @@ void consoleListen() {
             continue;
         }
 
-        // For "Get" ensure no extra arg
-        if (cmd.rfind("Get", 0) == 0 && !arg.empty()) {
-            cerr << "[WARN] Get commands don't take arguments: " << cmd << endl;
-            continue;
-        }
-
         // Build protobuf message
         it->second(msg, arg);
 
@@ -85,6 +79,11 @@ void consoleListen() {
             cerr << "[ERROR] Serialization failed!" << endl;
             continue;
         }
+
+        cout << "[DEBUG] Serialized size: " << serialized.size() << endl;
+        cout << "[DEBUG] Hex dump: ";
+        for (unsigned char c : serialized) printf("%02X ", c);
+        cout << endl;
 
         // Send via ZMQ
         zmq::message_t zmq_msg(serialized.size());
@@ -119,16 +118,11 @@ void checkRfData(){
             cerr << "[ERROR] Serialization failed!" << endl;
             continue;
         }
-
-        cout << "[DEBUG] Serialized size: " << serialized.size() << endl;
-        cout << "[DEBUG] Hex dump: ";
-        for (unsigned char c : serialized) printf("%02X ", c);
-        cout << endl;
         
         zmq::message_t zmq_msg(serialized.size());
         memcpy(zmq_msg.data(), serialized.data(), serialized.size());
         socket.send(zmq_msg, zmq::send_flags::none);
-        cout << "[INFO] Sent: CheckRFData" << endl;
+        //cout << "[INFO] Sent: CheckRFData" << endl;
 
         zmq::message_t reply;
         socket.recv(reply, zmq::recv_flags::none);
@@ -138,9 +132,7 @@ void checkRfData(){
         if (!response.ParseFromArray(reply.data(), reply.size())) {
             cerr << "[ERROR] Failed to parse response!" << endl;
             continue;
-        }   
-
-        cout << "[INFO] Received response:\n" << response.DebugString() << endl;
+        }
 
         std::this_thread::sleep_for(20ms);
     }
@@ -160,7 +152,7 @@ void checkStatus(){
         zmq::message_t zmq_msg(serialized.size());
         memcpy(zmq_msg.data(), serialized.data(), serialized.size());
         socket.send(zmq_msg, zmq::send_flags::none);
-        cout << "[INFO] Sent: CheckStatus" << endl; 
+        //cout << "[INFO] Sent: CheckStatus" << endl; 
 
         zmq::message_t reply;
         socket.recv(reply, zmq::recv_flags::none);
@@ -170,9 +162,7 @@ void checkStatus(){
         if (!response.ParseFromArray(reply.data(), reply.size())) {
             cerr << "[ERROR] Failed to parse response!" << endl;
             continue;
-        }   
-
-        cout << "[INFO] Received response:\n" << response.DebugString() << endl;
+        }
 
         std::this_thread::sleep_for(1s);
     }
@@ -200,6 +190,17 @@ void receiveBroadcastAsync(zmq::socket_t& sub) {
                 }
             }
         }
+    }
+}
+
+void receive(){
+    //Async waiting for broadcast messages
+    while (true) {
+        zmq::message_t msg;
+        if (sub.recv(msg, zmq::recv_flags::dontwait)) {
+            // handle message
+        }
+        std::this_thread::sleep_for(std::chrono::milliseconds(10));
     }
 }
 

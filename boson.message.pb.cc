@@ -21,7 +21,9 @@ namespace _pb = ::PROTOBUF_NAMESPACE_ID;
 namespace _pbi = _pb::internal;
 
 PROTOBUF_CONSTEXPR GetHalApiVersion::GetHalApiVersion(
-    ::_pbi::ConstantInitialized) {}
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_.version_)*/0
+  , /*decltype(_impl_._cached_size_)*/{}} {}
 struct GetHalApiVersionDefaultTypeInternal {
   PROTOBUF_CONSTEXPR GetHalApiVersionDefaultTypeInternal()
       : _instance(::_pbi::ConstantInitialized{}) {}
@@ -45,7 +47,9 @@ struct GetHalApiVersionResponseDefaultTypeInternal {
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 GetHalApiVersionResponseDefaultTypeInternal _GetHalApiVersionResponse_default_instance_;
 PROTOBUF_CONSTEXPR GetRfData::GetRfData(
-    ::_pbi::ConstantInitialized) {}
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_.version_)*/0
+  , /*decltype(_impl_._cached_size_)*/{}} {}
 struct GetRfDataDefaultTypeInternal {
   PROTOBUF_CONSTEXPR GetRfDataDefaultTypeInternal()
       : _instance(::_pbi::ConstantInitialized{}) {}
@@ -245,6 +249,7 @@ const uint32_t TableStruct_boson_2emessage_2eproto::offsets[] PROTOBUF_SECTION_V
   ~0u,  // no _oneof_case_
   ~0u,  // no _weak_field_map_
   ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::GetHalApiVersion, _impl_.version_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::GetHalApiVersionResponse, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -258,6 +263,7 @@ const uint32_t TableStruct_boson_2emessage_2eproto::offsets[] PROTOBUF_SECTION_V
   ~0u,  // no _oneof_case_
   ~0u,  // no _weak_field_map_
   ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::GetRfData, _impl_.version_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::GetRfDataResponse, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -373,22 +379,22 @@ const uint32_t TableStruct_boson_2emessage_2eproto::offsets[] PROTOBUF_SECTION_V
 };
 static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
   { 0, -1, -1, sizeof(::GetHalApiVersion)},
-  { 6, -1, -1, sizeof(::GetHalApiVersionResponse)},
-  { 13, -1, -1, sizeof(::GetRfData)},
-  { 19, -1, -1, sizeof(::GetRfDataResponse)},
-  { 26, -1, -1, sizeof(::GetAttenuationData)},
-  { 32, -1, -1, sizeof(::GetAttenuationDataResponse)},
-  { 39, -1, -1, sizeof(::GetAdminState)},
-  { 45, -1, -1, sizeof(::GetAdminStateResponse)},
-  { 52, -1, -1, sizeof(::SetHalApiVersion)},
-  { 59, -1, -1, sizeof(::SetHalApiVersionResponse)},
-  { 66, -1, -1, sizeof(::SetRfData)},
-  { 73, -1, -1, sizeof(::SetRfDataResponse)},
-  { 80, -1, -1, sizeof(::SetAttenuationData)},
-  { 87, -1, -1, sizeof(::SetAttenuationDataResponse)},
-  { 94, -1, -1, sizeof(::SetAdminState)},
-  { 101, -1, -1, sizeof(::SetAdminStateResponse)},
-  { 108, -1, -1, sizeof(::Get_Set)},
+  { 7, -1, -1, sizeof(::GetHalApiVersionResponse)},
+  { 14, -1, -1, sizeof(::GetRfData)},
+  { 21, -1, -1, sizeof(::GetRfDataResponse)},
+  { 28, -1, -1, sizeof(::GetAttenuationData)},
+  { 34, -1, -1, sizeof(::GetAttenuationDataResponse)},
+  { 41, -1, -1, sizeof(::GetAdminState)},
+  { 47, -1, -1, sizeof(::GetAdminStateResponse)},
+  { 54, -1, -1, sizeof(::SetHalApiVersion)},
+  { 61, -1, -1, sizeof(::SetHalApiVersionResponse)},
+  { 68, -1, -1, sizeof(::SetRfData)},
+  { 75, -1, -1, sizeof(::SetRfDataResponse)},
+  { 82, -1, -1, sizeof(::SetAttenuationData)},
+  { 89, -1, -1, sizeof(::SetAttenuationDataResponse)},
+  { 96, -1, -1, sizeof(::SetAdminState)},
+  { 103, -1, -1, sizeof(::SetAdminStateResponse)},
+  { 110, -1, -1, sizeof(::Get_Set)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
@@ -412,48 +418,49 @@ static const ::_pb::Message* const file_default_instances[] = {
 };
 
 const char descriptor_table_protodef_boson_2emessage_2eproto[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) =
-  "\n\023boson.message.proto\"\022\n\020GetHalApiVersio"
-  "n\"+\n\030GetHalApiVersionResponse\022\017\n\007version"
-  "\030\001 \001(\005\"\013\n\tGetRfData\"%\n\021GetRfDataResponse"
-  "\022\020\n\010rf_value\030\001 \001(\005\"\024\n\022GetAttenuationData"
-  "\"1\n\032GetAttenuationDataResponse\022\023\n\013attenu"
-  "ation\030\001 \001(\005\"\017\n\rGetAdminState\"&\n\025GetAdmin"
-  "StateResponse\022\r\n\005state\030\001 \001(\005\"#\n\020SetHalAp"
-  "iVersion\022\017\n\007version\030\001 \001(\005\"*\n\030SetHalApiVe"
-  "rsionResponse\022\016\n\006status\030\001 \001(\005\"\035\n\tSetRfDa"
-  "ta\022\020\n\010rf_value\030\001 \001(\005\"#\n\021SetRfDataRespons"
-  "e\022\016\n\006status\030\001 \001(\005\")\n\022SetAttenuationData\022"
-  "\023\n\013attenuation\030\001 \001(\005\",\n\032SetAttenuationDa"
-  "taResponse\022\016\n\006status\030\001 \001(\005\"\036\n\rSetAdminSt"
-  "ate\022\r\n\005state\030\001 \001(\005\"\'\n\025SetAdminStateRespo"
-  "nse\022\016\n\006status\030\001 \001(\005\"\223\007\n\007Get_Set\0220\n\023get_h"
-  "al_api_version\030\n \001(\0132\021.GetHalApiVersionH"
-  "\000\022A\n\034get_hal_api_version_response\030\013 \001(\0132"
-  "\031.GetHalApiVersionResponseH\000\022!\n\013get_rf_d"
-  "ata\030\024 \001(\0132\n.GetRfDataH\000\0222\n\024get_rf_data_r"
-  "esponse\030\025 \001(\0132\022.GetRfDataResponseH\000\0224\n\025g"
-  "et_attenutation_data\030\036 \001(\0132\023.GetAttenuat"
-  "ionDataH\000\022D\n\035get_attenuation_data_respon"
-  "se\030\037 \001(\0132\033.GetAttenuationDataResponseH\000\022"
-  ".\n\024get_admin_state_data\030( \001(\0132\016.GetAdmin"
-  "StateH\000\022\?\n\035get_admin_state_data_response"
-  "\030) \001(\0132\026.GetAdminStateResponseH\000\0220\n\023set_"
-  "hal_api_version\0302 \001(\0132\021.SetHalApiVersion"
-  "H\000\022A\n\034set_hal_api_version_response\0303 \001(\013"
-  "2\031.SetHalApiVersionResponseH\000\022!\n\013set_rf_"
-  "data\030< \001(\0132\n.SetRfDataH\000\0222\n\024set_rf_data_"
-  "response\030= \001(\0132\022.SetRfDataResponseH\000\0224\n\025"
-  "set_attenutation_data\030F \001(\0132\023.SetAttenua"
-  "tionDataH\000\022E\n\036set_attenutation_data_resp"
-  "onse\030G \001(\0132\033.SetAttenuationDataResponseH"
-  "\000\022.\n\024set_admin_state_data\030P \001(\0132\016.SetAdm"
-  "inStateH\000\022\?\n\035set_admin_state_data_respon"
-  "se\030Q \001(\0132\026.SetAdminStateResponseH\000B\025\n\023re"
-  "quest_or_responseb\006proto3"
+  "\n\023boson.message.proto\"#\n\020GetHalApiVersio"
+  "n\022\017\n\007version\030\001 \001(\005\"+\n\030GetHalApiVersionRe"
+  "sponse\022\017\n\007version\030\001 \001(\005\"\034\n\tGetRfData\022\017\n\007"
+  "version\030\001 \001(\005\"%\n\021GetRfDataResponse\022\020\n\010rf"
+  "_value\030\001 \001(\005\"\024\n\022GetAttenuationData\"1\n\032Ge"
+  "tAttenuationDataResponse\022\023\n\013attenuation\030"
+  "\001 \001(\005\"\017\n\rGetAdminState\"&\n\025GetAdminStateR"
+  "esponse\022\r\n\005state\030\001 \001(\005\"#\n\020SetHalApiVersi"
+  "on\022\017\n\007version\030\001 \001(\005\"*\n\030SetHalApiVersionR"
+  "esponse\022\016\n\006status\030\001 \001(\005\"\035\n\tSetRfData\022\020\n\010"
+  "rf_value\030\001 \001(\005\"#\n\021SetRfDataResponse\022\016\n\006s"
+  "tatus\030\001 \001(\005\")\n\022SetAttenuationData\022\023\n\013att"
+  "enuation\030\001 \001(\005\",\n\032SetAttenuationDataResp"
+  "onse\022\016\n\006status\030\001 \001(\005\"\036\n\rSetAdminState\022\r\n"
+  "\005state\030\001 \001(\005\"\'\n\025SetAdminStateResponse\022\016\n"
+  "\006status\030\001 \001(\005\"\223\007\n\007Get_Set\0220\n\023get_hal_api"
+  "_version\030\n \001(\0132\021.GetHalApiVersionH\000\022A\n\034g"
+  "et_hal_api_version_response\030\013 \001(\0132\031.GetH"
+  "alApiVersionResponseH\000\022!\n\013get_rf_data\030\024 "
+  "\001(\0132\n.GetRfDataH\000\0222\n\024get_rf_data_respons"
+  "e\030\025 \001(\0132\022.GetRfDataResponseH\000\0224\n\025get_att"
+  "enutation_data\030\036 \001(\0132\023.GetAttenuationDat"
+  "aH\000\022D\n\035get_attenuation_data_response\030\037 \001"
+  "(\0132\033.GetAttenuationDataResponseH\000\022.\n\024get"
+  "_admin_state_data\030( \001(\0132\016.GetAdminStateH"
+  "\000\022\?\n\035get_admin_state_data_response\030) \001(\013"
+  "2\026.GetAdminStateResponseH\000\0220\n\023set_hal_ap"
+  "i_version\0302 \001(\0132\021.SetHalApiVersionH\000\022A\n\034"
+  "set_hal_api_version_response\0303 \001(\0132\031.Set"
+  "HalApiVersionResponseH\000\022!\n\013set_rf_data\030<"
+  " \001(\0132\n.SetRfDataH\000\0222\n\024set_rf_data_respon"
+  "se\030= \001(\0132\022.SetRfDataResponseH\000\0224\n\025set_at"
+  "tenutation_data\030F \001(\0132\023.SetAttenuationDa"
+  "taH\000\022E\n\036set_attenutation_data_response\030G"
+  " \001(\0132\033.SetAttenuationDataResponseH\000\022.\n\024s"
+  "et_admin_state_data\030P \001(\0132\016.SetAdminStat"
+  "eH\000\022\?\n\035set_admin_state_data_response\030Q \001"
+  "(\0132\026.SetAdminStateResponseH\000B\025\n\023request_"
+  "or_responseb\006proto3"
   ;
 static ::_pbi::once_flag descriptor_table_boson_2emessage_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_boson_2emessage_2eproto = {
-    false, false, 1505, descriptor_table_protodef_boson_2emessage_2eproto,
+    false, false, 1539, descriptor_table_protodef_boson_2emessage_2eproto,
     "boson.message.proto",
     &descriptor_table_boson_2emessage_2eproto_once, nullptr, 0, 17,
     schemas, file_default_instances, TableStruct_boson_2emessage_2eproto::offsets,
@@ -475,31 +482,169 @@ class GetHalApiVersion::_Internal {
 
 GetHalApiVersion::GetHalApiVersion(::PROTOBUF_NAMESPACE_ID::Arena* arena,
                          bool is_message_owned)
-  : ::PROTOBUF_NAMESPACE_ID::internal::ZeroFieldsBase(arena, is_message_owned) {
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
   // @@protoc_insertion_point(arena_constructor:GetHalApiVersion)
 }
 GetHalApiVersion::GetHalApiVersion(const GetHalApiVersion& from)
-  : ::PROTOBUF_NAMESPACE_ID::internal::ZeroFieldsBase() {
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
   GetHalApiVersion* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_.version_){}
+    , /*decltype(_impl_._cached_size_)*/{}};
+
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  _this->_impl_.version_ = from._impl_.version_;
   // @@protoc_insertion_point(copy_constructor:GetHalApiVersion)
 }
 
+inline void GetHalApiVersion::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_.version_){0}
+    , /*decltype(_impl_._cached_size_)*/{}
+  };
+}
 
+GetHalApiVersion::~GetHalApiVersion() {
+  // @@protoc_insertion_point(destructor:GetHalApiVersion)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
 
+inline void GetHalApiVersion::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+}
 
+void GetHalApiVersion::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void GetHalApiVersion::Clear() {
+// @@protoc_insertion_point(message_clear_start:GetHalApiVersion)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  _impl_.version_ = 0;
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* GetHalApiVersion::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // int32 version = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 8)) {
+          _impl_.version_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* GetHalApiVersion::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:GetHalApiVersion)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // int32 version = 1;
+  if (this->_internal_version() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteInt32ToArray(1, this->_internal_version(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:GetHalApiVersion)
+  return target;
+}
+
+size_t GetHalApiVersion::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:GetHalApiVersion)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // int32 version = 1;
+  if (this->_internal_version() != 0) {
+    total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(this->_internal_version());
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
 
 const ::PROTOBUF_NAMESPACE_ID::Message::ClassData GetHalApiVersion::_class_data_ = {
-    ::PROTOBUF_NAMESPACE_ID::internal::ZeroFieldsBase::CopyImpl,
-    ::PROTOBUF_NAMESPACE_ID::internal::ZeroFieldsBase::MergeImpl,
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    GetHalApiVersion::MergeImpl
 };
 const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetHalApiVersion::GetClassData() const { return &_class_data_; }
 
 
+void GetHalApiVersion::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<GetHalApiVersion*>(&to_msg);
+  auto& from = static_cast<const GetHalApiVersion&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:GetHalApiVersion)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
 
+  if (from._internal_version() != 0) {
+    _this->_internal_set_version(from._internal_version());
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
 
+void GetHalApiVersion::CopyFrom(const GetHalApiVersion& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:GetHalApiVersion)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
 
+bool GetHalApiVersion::IsInitialized() const {
+  return true;
+}
 
+void GetHalApiVersion::InternalSwap(GetHalApiVersion* other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_.version_, other->_impl_.version_);
+}
 
 ::PROTOBUF_NAMESPACE_ID::Metadata GetHalApiVersion::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
@@ -693,31 +838,169 @@ class GetRfData::_Internal {
 
 GetRfData::GetRfData(::PROTOBUF_NAMESPACE_ID::Arena* arena,
                          bool is_message_owned)
-  : ::PROTOBUF_NAMESPACE_ID::internal::ZeroFieldsBase(arena, is_message_owned) {
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
   // @@protoc_insertion_point(arena_constructor:GetRfData)
 }
 GetRfData::GetRfData(const GetRfData& from)
-  : ::PROTOBUF_NAMESPACE_ID::internal::ZeroFieldsBase() {
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
   GetRfData* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_.version_){}
+    , /*decltype(_impl_._cached_size_)*/{}};
+
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  _this->_impl_.version_ = from._impl_.version_;
   // @@protoc_insertion_point(copy_constructor:GetRfData)
 }
 
+inline void GetRfData::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_.version_){0}
+    , /*decltype(_impl_._cached_size_)*/{}
+  };
+}
 
+GetRfData::~GetRfData() {
+  // @@protoc_insertion_point(destructor:GetRfData)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
 
+inline void GetRfData::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+}
 
+void GetRfData::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void GetRfData::Clear() {
+// @@protoc_insertion_point(message_clear_start:GetRfData)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  _impl_.version_ = 0;
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* GetRfData::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // int32 version = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 8)) {
+          _impl_.version_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* GetRfData::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:GetRfData)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // int32 version = 1;
+  if (this->_internal_version() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteInt32ToArray(1, this->_internal_version(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:GetRfData)
+  return target;
+}
+
+size_t GetRfData::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:GetRfData)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // int32 version = 1;
+  if (this->_internal_version() != 0) {
+    total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(this->_internal_version());
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
 
 const ::PROTOBUF_NAMESPACE_ID::Message::ClassData GetRfData::_class_data_ = {
-    ::PROTOBUF_NAMESPACE_ID::internal::ZeroFieldsBase::CopyImpl,
-    ::PROTOBUF_NAMESPACE_ID::internal::ZeroFieldsBase::MergeImpl,
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    GetRfData::MergeImpl
 };
 const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetRfData::GetClassData() const { return &_class_data_; }
 
 
+void GetRfData::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<GetRfData*>(&to_msg);
+  auto& from = static_cast<const GetRfData&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:GetRfData)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
 
+  if (from._internal_version() != 0) {
+    _this->_internal_set_version(from._internal_version());
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
 
+void GetRfData::CopyFrom(const GetRfData& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:GetRfData)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
 
+bool GetRfData::IsInitialized() const {
+  return true;
+}
 
+void GetRfData::InternalSwap(GetRfData* other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_.version_, other->_impl_.version_);
+}
 
 ::PROTOBUF_NAMESPACE_ID::Metadata GetRfData::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
